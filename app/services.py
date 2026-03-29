@@ -115,3 +115,5 @@ def registrar_venta(producto_id: int, cliente_id: int, cantidad: int) -> Venta:
     )
 
     return venta
+
+## Condiciones de configuración del software cubiertas
