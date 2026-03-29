@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Sistema de Venta de Muebles</h1>
+<p>MVP mejorado: simple, serio y funcional.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6>Productos</h6>
+                <h3>{{ total_productos }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6>Clientes</h6>
+                <h3>{{ total_clientes }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6>Ventas</h6>
+                <h3>{{ total_ventas }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6>Ingresos</h6>
+                <h3>Bs. {{ total_ingresos }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">
+        Últimas ventas
+    </div>
+    <div class="card-body">
+        {% if ultimas_ventas %}
+        <ul class="list-group">
+            {% for v in ultimas_ventas %}
+            <li class="list-group-item">
+                {{ v.fecha }} | {{ v.producto.nombre }} | {{ v.cliente.nombre }} | Cantidad: {{ v.cantidad }} | Total: Bs. {{ v.total }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="mb-0">Aún no existen ventas registradas.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="mt-3">
+    <small class="text-muted">Versión: {{ version }}</small>
+</div>
+{% endblock %}

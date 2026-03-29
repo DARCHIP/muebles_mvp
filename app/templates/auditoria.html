@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Auditoría</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Entidad</th>
+            <th>Acción</th>
+            <th>Detalle</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.id }}</td>
+            <td>{{ log.entidad }}</td>
+            <td>{{ log.accion }}</td>
+            <td>{{ log.detalle }}</td>
+            <td>{{ log.fecha }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Editar cliente</h2>
+
+<form method="post" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="{{ cliente.nombre }}" required>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Teléfono</label>
+        <input type="text" name="telefono" class="form-control" value="{{ cliente.telefono or '' }}">
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary">Guardar cambios</button>
+        <a href="{{ url_for('main.clientes') }}" class="btn btn-secondary">Volver</a>
+    </div>
+</form>
+{% endblock %}

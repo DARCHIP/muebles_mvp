@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Clientes</h2>
+
+<form method="post" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="nombre" class="form-control" placeholder="Nombre" required>
+    </div>
+    <div class="col-md-5">
+        <input type="text" name="telefono" class="form-control" placeholder="Teléfono">
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Guardar</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th style="width: 180px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in clientes %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.telefono }}</td>
+            <td>
+                <a href="{{ url_for('main.editar_cliente', cliente_id=c.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <form action="{{ url_for('main.borrar_cliente', cliente_id=c.id) }}" method="post" class="d-inline">
+                    <button class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar cliente?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
